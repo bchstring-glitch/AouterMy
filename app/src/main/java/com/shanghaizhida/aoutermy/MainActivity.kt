@@ -19,4 +19,9 @@ class MainActivity : AppCompatActivity() {
         }
         setContentView(textView)
     }
+
+    companion object {
+        @JvmField
+        val SAMPLE_SECRET = "AOUTERMY_STRINGFOG_VERIFY_2026"
+    }
 }

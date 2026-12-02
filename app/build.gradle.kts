@@ -1,6 +1,11 @@
+import com.github.megatronking.stringfog.plugin.StringFogMode
+import com.github.megatronking.stringfog.plugin.kg.RandomKeyGenerator
+import com.shanghaizhida.stringfog.plugin.StringFogExtension
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
+    id("stringfog") version "1.0.1"
 }
 
 android {
@@ -33,9 +38,18 @@ android {
     }
 }
 
+configure<StringFogExtension> {
+    implementation = "com.github.megatronking.stringfog.xor.StringFogImpl"
+    enable(true)
+    fogPackages = arrayOf("com.shanghaizhida.aoutermy")
+    kg = RandomKeyGenerator()
+    mode = StringFogMode.bytes
+}
+
 dependencies {
     implementation("com.github.bchstring-glitch.AouterMy:router-api:1.0.0")
     ksp("com.github.bchstring-glitch.AouterMy:router-compiler:1.0.0")
+    implementation(libs.stringfog.xor)
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)

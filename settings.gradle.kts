@@ -1,5 +1,6 @@
 pluginManagement {
     repositories {
+        maven { url = uri("https://jitpack.io") }
         google {
             content {
                 includeGroupByRegex("com\\.android.*")
@@ -9,6 +10,13 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
+    }
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "stringfog") {
+                useModule("com.github.bchstring-glitch.AouterMy:stringfog-plugin:${requested.version}")
+            }
+        }
     }
 }
 plugins {
