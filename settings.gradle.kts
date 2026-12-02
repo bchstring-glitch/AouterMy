@@ -28,3 +28,4 @@ rootProject.name = "AouterMy"
 include(":app")
 include(":router-api")
 include(":router-compiler")
+include(":stringfog-plugin")

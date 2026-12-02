@@ -1,0 +1,42 @@
+plugins {
+    id 'java-gradle-plugin'
+    id 'maven-publish'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+    withSourcesJar()
+}
+
+dependencies {
+    compileOnly libs.android.gradle.plugin
+    // 复用业务宿主 AGP 9 内置高版本 ASM，排除 core 传递的旧版 asm:9.2
+    api(libs.stringfog.core) {
+        exclude group: 'org.ow2.asm', module: 'asm'
+    }
+    api libs.stringfog.xor
+}
+
+gradlePlugin {
+    // 关闭默认双 Publication 自动注册，避免与 mavenJava 冲突影响 JitPack 发布
+    automatedPublishing = false
+
+    plugins {
+        register('stringfog') {
+            id = 'stringfog'
+            implementationClass = 'com.shanghaizhida.stringfog.plugin.StringFogPlugin'
+        }
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            groupId = 'com.github.bchstring-glitch.AouterMy'
+            artifactId = 'stringfog-plugin'
+            version = (project.version != null && project.version != 'unspecified') ? project.version : '1.0.1'
+        }
+    }
+}

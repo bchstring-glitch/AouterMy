@@ -2,6 +2,8 @@
 agp = "9.5.1"
 kotlin = "2.2.10"
 ksp = "2.2.10-2.0.2"
+stringfogCore = "5.2.0"
+stringfogXor = "5.0.0"
 coreKtx = "1.19.1"
 junit = "4.13.2"
 junitVersion = "1.3.0"
@@ -17,6 +19,9 @@ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-co
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 ksp-api = { group = "com.google.devtools.ksp", name = "symbol-processing-api", version.ref = "ksp" }
+android-gradle-plugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
+stringfog-core = { group = "com.github.megatronking.stringfog", name = "core", version.ref = "stringfogCore" }
+stringfog-xor = { group = "com.github.megatronking.stringfog", name = "xor", version.ref = "stringfogXor" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
